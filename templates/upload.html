@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Report | MediExplain AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='upload.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="upload-page">
+
+
+    <!-- TOP BAR -->
+
+    <header class="upload-header">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="brand">
+
+            <div class="brand-icon">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div>
+
+                <strong>MediExplain</strong>
+
+                <small>AI HEALTH</small>
+
+            </div>
+
+        </a>
+
+
+        <a href="{{ url_for('dashboard') }}"
+           class="back-button">
+
+            ← Dashboard
+
+        </a>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="upload-main">
+
+
+        <!-- INTRO -->
+
+        <section class="intro">
+
+            <div class="intro-badge">
+
+                <span>✦</span>
+
+                AI MEDICAL REPORT ANALYSIS
+
+            </div>
+
+
+            <h1>
+
+                Upload your
+                <span>medical report.</span>
+
+            </h1>
+
+
+            <p>
+
+                Upload your medical report and let
+                MediExplain AI turn complex medical
+                information into simple, understandable insights.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- UPLOAD CARD -->
+
+        <section class="upload-card">
+
+
+            <form
+                action="{{ url_for('upload_report') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                id="uploadForm"
+            >
+
+
+                <!-- DROP AREA -->
+
+                <label for="report"
+                       class="drop-zone"
+                       id="dropZone">
+
+
+                    <input
+                        type="file"
+                        id="report"
+                        name="report"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        hidden
+                        required
+                    >
+
+
+                    <div class="upload-cloud">
+
+                        <span>↑</span>
+
+                    </div>
+
+
+                    <h2>
+                        Drop your report here
+                    </h2>
+
+
+                    <p>
+                        or
+                        <strong>browse from your computer</strong>
+                    </p>
+
+
+                    <div class="file-types">
+
+                        <span>PDF</span>
+                        <span>JPG</span>
+                        <span>JPEG</span>
+                        <span>PNG</span>
+
+                    </div>
+
+
+                    <small>
+                        Maximum file size: 10 MB
+                    </small>
+
+
+                </label>
+
+
+
+                <!-- SELECTED FILE -->
+
+                <div class="selected-file"
+                     id="selectedFile">
+
+
+                    <div class="file-icon">
+                        ▤
+                    </div>
+
+
+                    <div class="file-details">
+
+                        <strong id="fileName">
+                            File name
+                        </strong>
+
+                        <span id="fileSize">
+                            0 KB
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="removeFile"
+                        class="remove-file"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="upload-submit"
+                    id="uploadButton"
+                >
+
+                    <span>
+                        ✦
+                    </span>
+
+                    Upload & Analyze
+
+                    <b>
+                        →
+                    </b>
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- PROCESS -->
+
+        <section class="process-section">
+
+
+            <div class="process-title">
+
+                <span>
+                    WHAT HAPPENS NEXT?
+                </span>
+
+                <h2>
+                    Your report journey
+                </h2>
+
+            </div>
+
+
+
+            <div class="process-grid">
+
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <div class="process-icon blue">
+                        ↑
+                    </div>
+
+                    <h3>
+                        Upload
+                    </h3>
+
+                    <p>
+                        Securely upload your
+                        medical report.
+                    </p>
+
+                </div>
+
+
+
+                <div class="process-line"></div>
+
+
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <div class="process-icon purple">
+                        ✦
+                    </div>
+
+                    <h3>
+                        AI Analysis
+                    </h3>
+
+                    <p>
+                        AI reads and analyzes
+                        your report.
+                    </p>
+
+                </div>
+
+
+
+                <div class="process-line"></div>
+
+
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <div class="process-icon green">
+                        ✓
+                    </div>
+
+                    <h3>
+                        Easy Explanation
+                    </h3>
+
+                    <p>
+                        Understand your results
+                        in simple language.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PRIVACY -->
+
+        <section class="privacy-section">
+
+
+            <div class="privacy-symbol">
+                ✓
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Your health information matters.
+                </strong>
+
+                <p>
+                    Your uploaded reports are associated
+                    with your account and are not publicly visible.
+                    MediExplain AI is designed as an information
+                    and educational tool, not a replacement for
+                    professional medical advice.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script>
+
+const fileInput =
+    document.getElementById("report");
+
+const dropZone =
+    document.getElementById("dropZone");
+
+const selectedFile =
+    document.getElementById("selectedFile");
+
+const fileName =
+    document.getElementById("fileName");
+
+const fileSize =
+    document.getElementById("fileSize");
+
+const removeFile =
+    document.getElementById("removeFile");
+
+const uploadButton =
+    document.getElementById("uploadButton");
+
+
+
+function showFile(file) {
+
+    if (!file) {
+        return;
+    }
+
+
+    const allowedTypes = [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+    ];
+
+
+    if (!allowedTypes.includes(file.type)) {
+
+        alert(
+            "Please select a PDF, JPG, JPEG or PNG file."
+        );
+
+        fileInput.value = "";
+
+        return;
+    }
+
+
+    if (file.size > 10 * 1024 * 1024) {
+
+        alert(
+            "File size must be less than 10 MB."
+        );
+
+        fileInput.value = "";
+
+        return;
+    }
+
+
+    fileName.textContent =
+        file.name;
+
+
+    fileSize.textContent =
+        formatFileSize(file.size);
+
+
+    selectedFile.classList.add("show");
+
+    dropZone.classList.add("has-file");
+
+}
+
+
+
+function formatFileSize(bytes) {
+
+    if (bytes < 1024) {
+        return bytes + " B";
+    }
+
+    if (bytes < 1024 * 1024) {
+        return (
+            (bytes / 1024).toFixed(1)
+            + " KB"
+        );
+    }
+
+    return (
+        (bytes / (1024 * 1024)).toFixed(1)
+        + " MB"
+    );
+
+}
+
+
+
+fileInput.addEventListener(
+    "change",
+    function () {
+
+        showFile(this.files[0]);
+
+    }
+);
+
+
+
+removeFile.addEventListener(
+    "click",
+    function (event) {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        fileInput.value = "";
+
+        selectedFile.classList.remove("show");
+
+        dropZone.classList.remove("has-file");
+
+    }
+);
+
+
+
+dropZone.addEventListener(
+    "dragover",
+    function (event) {
+
+        event.preventDefault();
+
+        dropZone.classList.add("dragging");
+
+    }
+);
+
+
+
+dropZone.addEventListener(
+    "dragleave",
+    function () {
+
+        dropZone.classList.remove("dragging");
+
+    }
+);
+
+
+
+dropZone.addEventListener(
+    "drop",
+    function (event) {
+
+        event.preventDefault();
+
+        dropZone.classList.remove("dragging");
+
+        const files =
+            event.dataTransfer.files;
+
+
+        if (files.length > 0) {
+
+            fileInput.files = files;
+
+            showFile(files[0]);
+
+        }
+
+    }
+);
+
+
+
+document.getElementById("uploadForm")
+    .addEventListener(
+        "submit",
+        function () {
+
+            uploadButton.innerHTML =
+                `
+                <span class="spinner"></span>
+                Uploading report...
+                `;
+
+            uploadButton.disabled = true;
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

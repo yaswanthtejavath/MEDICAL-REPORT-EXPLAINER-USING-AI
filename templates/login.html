@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | MediExplain AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="auth-page">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="auth-left">
+
+        <a href="/" class="auth-logo">
+
+            <div class="logo-mark">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div>
+                <strong>MediExplain</strong>
+                <small>AI HEALTH</small>
+            </div>
+
+        </a>
+
+
+        <div class="left-content">
+
+            <div class="mini-badge">
+                <span></span>
+                SECURE HEALTH INTELLIGENCE
+            </div>
+
+            <h1>
+                Understand your
+                <span>health.</span>
+            </h1>
+
+            <p>
+                Sign in to securely access your medical
+                reports, AI explanations, health insights
+                and report history.
+            </p>
+
+
+            <div class="benefits">
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">✦</div>
+
+                    <div>
+                        <strong>AI-powered explanations</strong>
+                        <span>
+                            Complex medical information made simple.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">✓</div>
+
+                    <div>
+                        <strong>Private & secure</strong>
+                        <span>
+                            Your health information stays protected.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">↗</div>
+
+                    <div>
+                        <strong>Track your reports</strong>
+                        <span>
+                            Keep your health information organized.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="left-footer">
+            © 2026 MediExplain AI
+        </div>
+
+    </div>
+
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="auth-right">
+
+
+        <div class="auth-card">
+
+
+            <div class="mobile-logo">
+
+                <div class="logo-mark">
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <strong>MediExplain</strong>
+
+            </div>
+
+
+            <div class="auth-heading">
+
+                <span>WELCOME BACK</span>
+
+                <h2>
+                    Sign in to your account
+                </h2>
+
+                <p>
+                    Continue your health journey with
+                    MediExplain AI.
+                </p>
+
+            </div>
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="flash-container">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                action="{{ url_for('login') }}"
+                method="POST"
+                class="auth-form"
+            >
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            @
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <div class="label-row">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <a href="#">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            •
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="auth-button"
+                >
+
+                    Sign in
+
+                    <span>→</span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <div class="divider">
+
+                <span>OR</span>
+
+            </div>
+
+
+
+            <div class="signup-text">
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Create one
+                </a>
+
+            </div>
+
+
+            <div class="security-note">
+
+                <span>✓</span>
+
+                Your connection is protected and your
+                password is securely encrypted.
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(".show-password");
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        button.textContent = "Hide";
+
+    } else {
+
+        password.type = "password";
+
+        button.textContent = "Show";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

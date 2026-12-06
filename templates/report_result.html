@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediExplain AI | Report Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='report_result.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOP NAVIGATION
+===================================================== -->
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            ✚
+        </div>
+
+        <div>
+            <div class="brand-name">
+                MediExplain <span>AI</span>
+            </div>
+
+            <div class="brand-subtitle">
+                Intelligent Medical Report Assistant
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="top-actions">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="back-button">
+
+            ← Dashboard
+
+        </a>
+
+        <div class="user-avatar">
+
+            {{ session.get("user_name", "U")[0]|upper }}
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTAINER
+===================================================== -->
+
+<main class="page-container">
+
+
+    <!-- =================================================
+         PAGE HEADER
+    ================================================= -->
+
+    <section class="page-header">
+
+        <div>
+
+            <div class="ai-badge">
+
+                <span class="ai-dot"></span>
+
+                AI ANALYSIS COMPLETE
+
+            </div>
+
+
+            <h1>
+                Your Medical Report
+                <span>Explained</span>
+            </h1>
+
+
+            <p>
+                MediExplain AI has converted your medical report
+                into simple and easy-to-understand information.
+            </p>
+
+        </div>
+
+
+        <div class="report-info">
+
+            <div class="report-icon">
+                📄
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ report["original_filename"] }}
+                </strong>
+
+                <small>
+                    {{ report["file_type"] }} report
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SAFETY NOTICE
+    ================================================= -->
+
+    <section class="medical-notice">
+
+        <div class="notice-icon">
+            ⚕
+        </div>
+
+        <div>
+
+            <strong>
+                Important medical notice
+            </strong>
+
+            <p>
+                This AI explanation is for educational purposes only.
+                It does not provide a medical diagnosis or replace
+                advice from a qualified healthcare professional.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         HEALTH STATUS
+    ================================================= -->
+
+    <section class="status-card">
+
+
+        <div class="status-left">
+
+            <div class="section-label">
+                OVERALL HEALTH STATUS
+            </div>
+
+
+            {% if result.status_level == "good" %}
+
+                <div class="status-circle good">
+                    ✓
+                </div>
+
+            {% elif result.status_level == "moderate" %}
+
+                <div class="status-circle moderate">
+                    !
+                </div>
+
+            {% elif result.status_level == "attention" %}
+
+                <div class="status-circle attention">
+                    !
+                </div>
+
+            {% else %}
+
+                <div class="status-circle unknown">
+                    ?
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="status-content">
+
+            <h2>
+                {{ result.health_status }}
+            </h2>
+
+            <p>
+                This is an AI-generated overview based on
+                the information detected in your report.
+            </p>
+
+        </div>
+
+
+        <div class="status-tag
+            {{ result.status_level|default('unknown') }}">
+
+            {% if result.status_level == "good" %}
+                Generally Reassuring
+
+            {% elif result.status_level == "moderate" %}
+                Review Recommended
+
+            {% elif result.status_level == "attention" %}
+                Medical Attention Recommended
+
+            {% else %}
+                Needs Professional Review
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         AUTOMATIC SUMMARY
+    ================================================= -->
+
+    <section class="content-card summary-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon blue">
+                ✦
+            </div>
+
+            <div>
+
+                <span class="eyebrow">
+                    AI GENERATED
+                </span>
+
+                <h2>
+                    Automatic Summary
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-content">
+
+            <p>
+                {{ result.summary }}
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         IMPORTANT FINDINGS
+    ================================================= -->
+
+    <section class="content-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon orange">
+                ⚠
+            </div>
+
+            <div>
+
+                <span class="eyebrow">
+                    REPORT INSIGHTS
+                </span>
+
+                <h2>
+                    Important Findings
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        {% if result.findings %}
+
+            <div class="findings-list">
+
+                {% for finding in result.findings %}
+
+                    <div class="finding-item">
+
+                        <div class="finding-number">
+
+                            {{ loop.index }}
+
+                        </div>
+
+
+                        <div class="finding-main">
+
+                            <div class="finding-title">
+
+                                {{ finding.title }}
+
+                            </div>
+
+
+                            {% if finding.value %}
+
+                                <div class="finding-value">
+
+                                    {{ finding.value }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <p>
+
+                                {{ finding.explanation }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <div class="empty-icon">
+                    ✓
+                </div>
+
+                <p>
+                    No specific important findings were identified
+                    by the AI analysis.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- =================================================
+         MEDICAL TERMS
+    ================================================= -->
+
+    <section class="content-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon purple">
+                📖
+            </div>
+
+            <div>
+
+                <span class="eyebrow">
+                    EASY LEARNING
+                </span>
+
+                <h2>
+                    Medical Terms Explained
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        {% if result.terms %}
+
+            <div class="terms-grid">
+
+                {% for item in result.terms %}
+
+                    <div class="term-card">
+
+                        <div class="term-top">
+
+                            <span class="term-icon">
+                                ?
+                            </span>
+
+                            <h3>
+                                {{ item.term }}
+                            </h3>
+
+                        </div>
+
+                        <p>
+                            {{ item.meaning }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <p>
+                    No additional medical terms were detected.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- =================================================
+         GENERAL GUIDANCE
+    ================================================= -->
+
+    <section class="content-card guidance-card">
+
+        <div class="card-heading">
+
+            <div class="heading-icon green">
+                💡
+            </div>
+
+            <div>
+
+                <span class="eyebrow">
+                    GENERAL INFORMATION
+                </span>
+
+                <h2>
+                    General Guidance
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        {% if result.guidance %}
+
+            <div class="guidance-list">
+
+                {% for item in result.guidance %}
+
+                    <div class="guidance-item">
+
+                        <div class="guidance-check">
+                            ✓
+                        </div>
+
+                        <p>
+                            {{ item }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- =================================================
+         ORIGINAL REPORT INFORMATION
+    ================================================= -->
+
+    <section class="report-details">
+
+        <div class="details-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    REPORT INFORMATION
+                </span>
+
+                <h2>
+                    Analysis Details
+                </h2>
+
+            </div>
+
+            <span class="status-pill">
+                {{ report["status"] }}
+            </span>
+
+        </div>
+
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+
+                <span>
+                    File Name
+                </span>
+
+                <strong>
+                    {{ report["original_filename"] }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <span>
+                    File Type
+                </span>
+
+                <strong>
+                    {{ report["file_type"] }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <span>
+                    Analysis Status
+                </span>
+
+                <strong>
+                    AI Analysis Complete
+                </strong>
+
+            </div>
+
+
+            <div class="detail-box">
+
+                <span>
+                    Report ID
+                </span>
+
+                <strong>
+                    #{{ report["id"] }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ACTIONS
+    ================================================= -->
+
+    <section class="bottom-actions">
+
+        <a href="{{ url_for('upload') }}"
+           class="primary-action">
+
+            + Analyze Another Report
+
+        </a>
+
+
+        <a href="{{ url_for('dashboard') }}"
+           class="secondary-action">
+
+            Back to Dashboard
+
+        </a>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        MediExplain AI
+    </div>
+
+    <p>
+        AI-powered medical report understanding.
+    </p>
+
+    <span>
+        Always consult a qualified healthcare professional
+        for medical decisions.
+    </span>
+
+</footer>
+
+
+</body>
+
+</html>

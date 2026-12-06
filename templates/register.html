@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | MediExplain AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="auth-page">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="auth-left register-left">
+
+        <a href="/" class="auth-logo">
+
+            <div class="logo-mark">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div>
+                <strong>MediExplain</strong>
+                <small>AI HEALTH</small>
+            </div>
+
+        </a>
+
+
+        <div class="left-content">
+
+            <div class="mini-badge">
+                <span></span>
+                YOUR HEALTH. YOUR SPACE.
+            </div>
+
+            <h1>
+                Start your
+                <span>health journey.</span>
+            </h1>
+
+            <p>
+                Create your MediExplain AI account and
+                make your medical information easier
+                to understand.
+            </p>
+
+
+            <div class="benefits">
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">✦</div>
+
+                    <div>
+                        <strong>Understand reports</strong>
+
+                        <span>
+                            Get clear explanations of medical terms
+                            and results.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">⇄</div>
+
+                    <div>
+                        <strong>Compare your reports</strong>
+
+                        <span>
+                            See how your health information changes
+                            over time.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">♥</div>
+
+                    <div>
+                        <strong>Health insights</strong>
+
+                        <span>
+                            Get a simple overview of your report.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="left-footer">
+            © 2026 MediExplain AI
+        </div>
+
+    </div>
+
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="auth-right">
+
+
+        <div class="auth-card register-card">
+
+
+            <div class="mobile-logo">
+
+                <div class="logo-mark">
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <strong>MediExplain</strong>
+
+            </div>
+
+
+            <div class="auth-heading">
+
+                <span>GET STARTED</span>
+
+                <h2>
+                    Create your account
+                </h2>
+
+                <p>
+                    Join MediExplain AI and take control
+                    of your health information.
+                </p>
+
+            </div>
+
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="flash-container">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <!-- REGISTER FORM -->
+
+            <form
+                action="{{ url_for('register') }}"
+                method="POST"
+                class="auth-form"
+            >
+
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full name
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            ●
+                        </span>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            @
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            •
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="At least 6 characters"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="confirm_password">
+                        Confirm password
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">
+                            •
+                        </span>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Enter password again"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="terms">
+
+                    <span class="check-box">
+                        ✓
+                    </span>
+
+                    <p>
+                        By creating an account, you agree to use
+                        MediExplain AI as an information tool and
+                        understand that it does not replace professional
+                        medical advice.
+                    </p>
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="auth-button"
+                >
+
+                    Create account
+
+                    <span>→</span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <div class="divider">
+
+                <span>ALREADY A MEMBER?</span>
+
+            </div>
+
+
+
+            <div class="signup-text">
+
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">
+                    Sign in
+                </a>
+
+            </div>
+
+
+            <div class="security-note">
+
+                <span>✓</span>
+
+                Your password is securely encrypted.
+                We never store plain-text passwords.
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

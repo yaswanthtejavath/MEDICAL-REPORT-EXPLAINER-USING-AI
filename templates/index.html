@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediExplain AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="container nav-inner">
+
+
+        <!-- LOGO -->
+
+        <a href="/" class="brand">
+
+            <div class="brand-mark">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="brand-name">
+                <strong>MediExplain</strong>
+                <small>AI HEALTH</small>
+            </div>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links">
+
+            <a href="#features">Features</a>
+
+            <a href="#how-it-works">How it works</a>
+
+            <a href="#about">About</a>
+
+        </nav>
+
+
+        <!-- AUTH -->
+
+        <div class="nav-actions">
+
+            <a href="{{ url_for('login') }}" class="login-link">
+    Sign in
+</a>
+
+           <a href="{{ url_for('register') }}" class="nav-button">
+    Get Started
+    <span>→</span>
+</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<main>
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="hero-content">
+
+
+            <div class="eyebrow">
+
+                <span class="eyebrow-dot"></span>
+
+                AI-POWERED HEALTH CLARITY
+
+            </div>
+
+
+            <h1>
+
+                Understand your
+                <span>medical reports.</span>
+
+                <br>
+
+                <em>Without the confusion.</em>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                MediExplain AI transforms complex medical
+                reports into simple, clear explanations that
+                are easier to understand.
+
+            </p>
+
+
+            <!-- BUTTONS -->
+
+            <div class="hero-buttons">
+
+                <a href="#" class="primary-button">
+
+                    Analyze a Report
+
+                    <span>→</span>
+
+                </a>
+
+
+                <a href="#how-it-works"
+                   class="secondary-button">
+
+                    See how it works
+
+                    <span>↓</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- TRUST -->
+
+            <div class="trust-row">
+
+                <div class="trust-item">
+
+                    <div class="trust-icon">
+                        ✓
+                    </div>
+
+                    <span>
+                        Simple explanations
+                    </span>
+
+                </div>
+
+
+                <div class="trust-item">
+
+                    <div class="trust-icon">
+                        ✓
+                    </div>
+
+                    <span>
+                        Secure reports
+                    </span>
+
+                </div>
+
+
+                <div class="trust-item">
+
+                    <div class="trust-icon">
+                        ✓
+                    </div>
+
+                    <span>
+                        AI assisted
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="hero-visual">
+
+
+            <!-- Decorative circle -->
+
+            <div class="glow-circle"></div>
+
+
+            <!-- MAIN REPORT CARD -->
+
+            <div class="medical-report-card">
+
+
+                <!-- Card header -->
+
+                <div class="report-header">
+
+                    <div class="report-title">
+
+                        <div class="document-icon">
+                            +
+                        </div>
+
+                        <div>
+
+                            <small>
+                                MEDICAL REPORT
+                            </small>
+
+                            <strong>
+                                Blood Test Report
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="secure-badge">
+                        ✓ Secure
+                    </div>
+
+                </div>
+
+
+
+                <!-- Report content -->
+
+                <div class="report-section">
+
+                    <div class="section-label">
+                        PATIENT HEALTH SUMMARY
+                    </div>
+
+
+                    <div class="report-lines">
+
+                        <div class="report-line long"></div>
+
+                        <div class="report-line medium"></div>
+
+                        <div class="report-line short"></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Values -->
+
+                <div class="values-grid">
+
+
+                    <div class="value-box">
+
+                        <span>
+                            Hemoglobin
+                        </span>
+
+                        <strong>
+                            13.8
+                        </strong>
+
+                        <small>
+                            g/dL
+                        </small>
+
+                    </div>
+
+
+                    <div class="value-box normal">
+
+                        <span>
+                            Glucose
+                        </span>
+
+                        <strong>
+                            92
+                        </strong>
+
+                        <small>
+                            mg/dL
+                        </small>
+
+                    </div>
+
+
+                    <div class="value-box">
+
+                        <span>
+                            Cholesterol
+                        </span>
+
+                        <strong>
+                            176
+                        </strong>
+
+                        <small>
+                            mg/dL
+                        </small>
+
+                    </div>
+
+
+                    <div class="value-box warning">
+
+                        <span>
+                            Vitamin D
+                        </span>
+
+                        <strong>
+                            24
+                        </strong>
+
+                        <small>
+                            ng/mL
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AI explanation -->
+
+                <div class="ai-card">
+
+
+                    <div class="ai-avatar">
+                        ✦
+                    </div>
+
+
+                    <div class="ai-text">
+
+                        <small>
+                            MEDIEXPLAIN AI
+                        </small>
+
+                        <strong>
+                            Here's what your report means
+                        </strong>
+
+                        <p>
+                            Most values are within the
+                            expected range.
+                        </p>
+
+                    </div>
+
+
+                    <div class="ai-arrow">
+                        →
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Floating health score -->
+
+            <div class="floating-card health-score">
+
+                <div class="score-ring">
+
+                    <strong>
+                        82
+                    </strong>
+
+                    <span>
+                        /100
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        HEALTH STATUS
+                    </small>
+
+                    <strong>
+                        Looks Good
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Floating AI badge -->
+
+            <div class="floating-card ai-floating">
+
+                <div class="floating-ai-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <small>
+                        AI ANALYSIS
+                    </small>
+
+                    <strong>
+                        Complete
+                    </strong>
+
+                </div>
+
+                <span class="green-dot"></span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="features" id="features">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <span>
+                EVERYTHING IN ONE PLACE
+            </span>
+
+            <h2>
+                Your reports.
+                <br>
+                <strong>Made understandable.</strong>
+            </h2>
+
+            <p>
+                From uploading a report to understanding
+                your results, MediExplain AI brings the
+                entire experience together.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature-grid">
+
+
+            <!-- Feature 1 -->
+
+            <div class="feature-card large-feature">
+
+                <div class="feature-icon blue">
+                    ✦
+                </div>
+
+                <h3>
+                    AI Report Explanation
+                </h3>
+
+                <p>
+                    Convert complicated medical terms
+                    and values into simple language.
+                </p>
+
+                <div class="feature-preview">
+
+                    <div class="preview-line"></div>
+
+                    <div class="preview-line small"></div>
+
+                    <div class="preview-highlight">
+                        ✦ Easy explanation
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Feature 2 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon purple">
+                    ⇄
+                </div>
+
+                <h3>
+                    Compare Reports
+                </h3>
+
+                <p>
+                    Compare previous and recent reports
+                    to understand changes over time.
+                </p>
+
+            </div>
+
+
+
+            <!-- Feature 3 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon green">
+                    ♥
+                </div>
+
+                <h3>
+                    Health Status
+                </h3>
+
+                <p>
+                    Get a simple visual overview of
+                    your report results.
+                </p>
+
+            </div>
+
+
+
+            <!-- Feature 4 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon orange">
+                    A
+                </div>
+
+                <h3>
+                    Medical Dictionary
+                </h3>
+
+                <p>
+                    Quickly understand unfamiliar
+                    medical terminology.
+                </p>
+
+            </div>
+
+
+
+            <!-- Feature 5 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon teal">
+                    文
+                </div>
+
+                <h3>
+                    Multiple Languages
+                </h3>
+
+                <p>
+                    Understand your medical information
+                    in a language you're comfortable with.
+                </p>
+
+            </div>
+
+
+
+            <!-- Feature 6 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon red">
+                    ≡
+                </div>
+
+                <h3>
+                    Automatic Summary
+                </h3>
+
+                <p>
+                    Get the important points from your
+                    report at a glance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="how-it-works"
+         id="how-it-works">
+
+    <div class="container">
+
+
+        <div class="section-heading center">
+
+            <span>
+                SIMPLE PROCESS
+            </span>
+
+            <h2>
+                From report to
+                <strong>understanding.</strong>
+            </h2>
+
+        </div>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div class="step-icon">
+                    ↑
+                </div>
+
+                <h3>
+                    Upload
+                </h3>
+
+                <p>
+                    Upload your medical report
+                    securely.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div class="step-icon">
+                    ✦
+                </div>
+
+                <h3>
+                    AI Analysis
+                </h3>
+
+                <p>
+                    Our AI processes the information
+                    in your report.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div class="step-icon">
+                    ✓
+                </div>
+
+                <h3>
+                    Understand
+                </h3>
+
+                <p>
+                    Receive a simple explanation
+                    of your results.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT / DISCLAIMER
+===================================================== -->
+
+<section class="about"
+         id="about">
+
+    <div class="container about-card">
+
+        <div class="about-icon">
+            ✚
+        </div>
+
+        <div>
+
+            <span>
+                IMPORTANT
+            </span>
+
+            <h2>
+                Built to explain,
+                not to diagnose.
+            </h2>
+
+            <p>
+                MediExplain AI is designed to help users
+                understand medical information more easily.
+                It does not replace a qualified doctor or
+                professional medical advice.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="cta">
+
+    <div class="container cta-inner">
+
+        <div class="cta-glow"></div>
+
+        <span>
+            READY TO UNDERSTAND YOUR REPORT?
+        </span>
+
+        <h2>
+            Medical information
+            <br>
+            <strong>shouldn't feel complicated.</strong>
+        </h2>
+
+        <p>
+            Upload a report and let MediExplain AI
+            make the information easier to understand.
+        </p>
+
+        <a href="#" class="cta-button">
+            Get Started
+            <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <div class="footer-brand">
+
+            <div class="brand-mark">
+                <span></span>
+                <span></span>
+            </div>
+
+            <strong>
+                MediExplain AI
+            </strong>
+
+        </div>
+
+
+        <p>
+            AI-powered medical report understanding.
+        </p>
+
+
+        <span>
+            © 2026 MediExplain AI
+        </span>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

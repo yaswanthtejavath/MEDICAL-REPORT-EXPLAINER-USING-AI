@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | MediExplain AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     DASHBOARD WRAPPER
+===================================================== -->
+
+<div class="dashboard-wrapper">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <a href="{{ url_for('dashboard') }}"
+           class="sidebar-logo">
+
+            <div class="logo-symbol">
+
+                <span></span>
+                <span></span>
+
+            </div>
+
+            <div class="logo-text">
+
+                <strong>MediExplain</strong>
+
+                <small>AI HEALTH</small>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-section">
+
+            <span class="nav-title">
+                MAIN MENU
+            </span>
+
+
+            <a href="{{ url_for('dashboard') }}"
+               class="nav-item active">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{{ url_for('upload') }}"
+               class="nav-item">
+
+                <span class="nav-icon">＋</span>
+
+                <span>Upload Report</span>
+
+            </a>
+
+
+            <a href="#reports"
+               class="nav-item">
+
+                <span class="nav-icon">▤</span>
+
+                <span>My Reports</span>
+
+            </a>
+
+
+            <a href="#compare"
+               class="nav-item">
+
+                <span class="nav-icon">⇄</span>
+
+                <span>Compare Reports</span>
+
+            </a>
+
+
+            <a href="#dictionary"
+               class="nav-item">
+
+                <span class="nav-icon">Aa</span>
+
+                <span>Medical Dictionary</span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- OTHER -->
+
+        <div class="nav-section second-nav">
+
+            <span class="nav-title">
+                ACCOUNT
+            </span>
+
+
+            <a href="#settings"
+               class="nav-item">
+
+                <span class="nav-icon">⚙</span>
+
+                <span>Settings</span>
+
+            </a>
+
+
+            <a href="{{ url_for('logout') }}"
+               class="nav-item logout-item">
+
+                <span class="nav-icon">↪</span>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="privacy-card">
+
+                <div class="privacy-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <strong>
+                        Private & Secure
+                    </strong>
+
+                    <p>
+                        Your health data is protected.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN AREA
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOP HEADER
+        ================================================== -->
+
+        <header class="top-header">
+
+
+            <div class="mobile-menu">
+                ☰
+            </div>
+
+
+            <div class="header-spacer"></div>
+
+
+            <div class="header-right">
+
+
+                <button class="notification-button">
+                    ♧
+                    <span></span>
+                </button>
+
+
+                <div class="profile">
+
+
+                    <div class="profile-avatar">
+
+                        {{ user_name[0]|upper }}
+
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <strong>
+                            {{ user_name }}
+                        </strong>
+
+                        <span>
+                            Patient
+                        </span>
+
+                    </div>
+
+
+                    <span class="profile-arrow">
+                        ▾
+                    </span>
+
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <div class="content">
+
+
+            <!-- WELCOME -->
+
+            <section class="welcome-section">
+
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR HEALTH SPACE
+                    </span>
+
+
+                    <h1>
+                        Welcome back,
+                        {{ user_name }}
+                        <span>👋</span>
+                    </h1>
+
+
+                    <p>
+                        Understand your medical reports
+                        with the help of AI.
+                    </p>
+
+                </div>
+
+
+                <div class="date-card">
+
+                    <span>
+                        TODAY
+                    </span>
+
+                    <strong id="currentDate">
+                        Loading...
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 HERO UPLOAD CARD
+            ================================================== -->
+
+            <section class="hero-card">
+
+
+                <div class="hero-content">
+
+
+                    <div class="hero-badge">
+                        ✦ AI-POWERED MEDICAL ANALYSIS
+                    </div>
+
+
+                    <h2>
+                        Make your medical report
+                        <span>easy to understand.</span>
+                    </h2>
+
+
+                    <p>
+                        Upload your medical report and let
+                        MediExplain AI convert complex medical
+                        information into simple, clear and
+                        understandable language.
+                    </p>
+
+
+                    <a href="{{ url_for('upload') }}"
+                       class="upload-button">
+
+                        <span class="upload-plus">
+                            ＋
+                        </span>
+
+                        Upload Medical Report
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <div class="supported-files">
+
+                        <span>
+                            Supports
+                        </span>
+
+                        <b>PDF</b>
+                        <b>JPG</b>
+                        <b>JPEG</b>
+                        <b>PNG</b>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- HERO VISUAL -->
+
+                <div class="hero-visual">
+
+
+                    <div class="visual-circle circle-one"></div>
+
+                    <div class="visual-circle circle-two"></div>
+
+
+                    <div class="health-card">
+
+
+                        <div class="health-card-top">
+
+                            <div class="mini-medical-icon">
+                                +
+                            </div>
+
+                            <span>
+                                REPORT ANALYSIS
+                            </span>
+
+                            <div class="analysis-dot"></div>
+
+                        </div>
+
+
+                        <div class="fake-report-lines">
+
+                            <div class="line large"></div>
+
+                            <div class="line"></div>
+
+                            <div class="line medium"></div>
+
+                        </div>
+
+
+                        <div class="result-row">
+
+                            <div>
+
+                                <small>
+                                    HEALTH STATUS
+                                </small>
+
+                                <strong>
+                                    Analysis Ready
+                                </strong>
+
+                            </div>
+
+
+                            <div class="status-circle">
+                                ✓
+                            </div>
+
+                        </div>
+
+
+                        <div class="ai-mini">
+
+                            <span>✦</span>
+
+                            AI explanation
+
+                            <b>Ready</b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        ▤
+                    </div>
+
+                    <div>
+
+                        <span>
+                            TOTAL REPORTS
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                    </div>
+
+                    <small>
+                        Reports uploaded
+                    </small>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            ANALYZED
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                    </div>
+
+                    <small>
+                        AI explanations
+                    </small>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <span>
+                            AI INSIGHTS
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                    </div>
+
+                    <small>
+                        Health insights
+                    </small>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ♡
+                    </div>
+
+                    <div>
+
+                        <span>
+                            HEALTH STATUS
+                        </span>
+
+                        <strong>
+                            —
+                        </strong>
+
+                    </div>
+
+                    <small>
+                        Based on reports
+                    </small>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 QUICK ACTIONS
+            ================================================== -->
+
+            <section class="section-block">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span>
+                            GET STARTED
+                        </span>
+
+                        <h2>
+                            Quick actions
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="quick-grid">
+
+
+                    <a href="{{ url_for('upload') }}"
+                       class="quick-card">
+
+                        <div class="quick-icon blue">
+                            ＋
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Upload Report
+                            </h3>
+
+                            <p>
+                                Add a new medical report
+                                for AI analysis.
+                            </p>
+
+                        </div>
+
+                        <span class="quick-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a href="#compare"
+                       class="quick-card">
+
+                        <div class="quick-icon purple">
+                            ⇄
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Compare Reports
+                            </h3>
+
+                            <p>
+                                Compare two reports and
+                                see changes over time.
+                            </p>
+
+                        </div>
+
+                        <span class="quick-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a href="#dictionary"
+                       class="quick-card">
+
+                        <div class="quick-icon green">
+                            Aa
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Medical Dictionary
+                            </h3>
+
+                            <p>
+                                Understand difficult
+                                medical terms easily.
+                            </p>
+
+                        </div>
+
+                        <span class="quick-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 REPORT SECTION
+            ================================================== -->
+
+            <section class="reports-section"
+                     id="reports">
+
+
+                <div class="reports-header">
+
+
+                    <div>
+
+                        <span>
+                            YOUR HEALTH DATA
+                        </span>
+
+                        <h2>
+                            Recent reports
+                        </h2>
+
+                    </div>
+
+
+                    <a href="{{ url_for('upload') }}">
+                        + Upload New
+                    </a>
+
+                </div>
+
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-reports">
+
+
+                    <div class="empty-icon">
+                        ▤
+                    </div>
+
+
+                    <h3>
+                        Your reports will appear here
+                    </h3>
+
+
+                    <p>
+                        Upload your first medical report
+                        to start your AI-powered health journey.
+                    </p>
+
+
+                    <a href="{{ url_for('upload') }}">
+                        Upload Your First Report
+                        →
+                    </a>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 FOOTER
+            ================================================== -->
+
+            <footer class="dashboard-footer">
+
+                <span>
+                    MediExplain AI
+                </span>
+
+                <span>
+                    AI-powered health understanding
+                </span>
+
+            </footer>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+const dateElement =
+    document.getElementById("currentDate");
+
+
+const today = new Date();
+
+
+const options = {
+    weekday: "long",
+    month: "short",
+    day: "numeric"
+};
+
+
+dateElement.textContent =
+    today.toLocaleDateString(
+        "en-US",
+        options
+    );
+
+</script>
+
+
+</body>
+
+</html>
